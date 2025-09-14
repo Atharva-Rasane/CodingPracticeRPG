@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://bdlyyfmkponv4"]
+
+[ext_resource type="Script" uid="uid://cack1aiun43kq" path="res://Main.gd" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://bhesgn6e5gn6k" path="res://SyntaxHighlighting.gd" id="2_uu6xs"]
+[ext_resource type="FontFile" uid="uid://cpgxqeuuud7uw" path="res://fonts/EightBitDragon-anqx.ttf" id="3_cm0pq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm0pq"]
+bg_color = Color(0.391064, 5.83585e-07, 2.16588e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0du0"]
+bg_color = Color(0.753418, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fos0i"]
+bg_color = Color(1, 0.494251, 0.42709, 1)
+
+[sub_resource type="Theme" id="Theme_cm0pq"]
+Button/styles/hover = SubResource("StyleBoxFlat_cm0pq")
+Button/styles/normal = SubResource("StyleBoxFlat_r0du0")
+Button/styles/pressed = SubResource("StyleBoxFlat_fos0i")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+script = ExtResource("1_glv2v")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Control"]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+
+[node name="LeftPane" type="VBoxContainer" parent="Control/HSplitContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HSplitContainer/LeftPane"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cm0pq")
+text = "Problem"
+
+[node name="ProblemText" type="RichTextLabel" parent="Control/HSplitContainer/LeftPane"]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="RightPane" type="VBoxContainer" parent="Control/HSplitContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/HSplitContainer/RightPane"]
+layout_mode = 2
+
+[node name="SubmitButton" type="Button" parent="Control/HSplitContainer/RightPane/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cm0pq")
+text = " Submit "
+
+[node name="CodeLanguageButton" type="OptionButton" parent="Control/HSplitContainer/RightPane/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cm0pq")
+selected = 0
+item_count = 2
+popup/item_0/text = "Python"
+popup/item_0/id = 0
+popup/item_1/text = "C++"
+popup/item_1/id = 1
+
+[node name="HSeparator" type="HSeparator" parent="Control/HSplitContainer/RightPane/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Control/HSplitContainer/RightPane/HBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_cm0pq")
+theme_override_fonts/font = ExtResource("3_cm0pq")
+text = " Exit "
+
+[node name="CodeEditor" type="CodeEdit" parent="Control/HSplitContainer/RightPane"]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cm0pq")
+line_folding = true
+gutters_draw_line_numbers = true
+indent_use_spaces = true
+indent_automatic = true
+auto_brace_completion_enabled = true
+auto_brace_completion_highlight_matching = true
+script = ExtResource("2_uu6xs")
+
+[node name="OutputDialog" type="AcceptDialog" parent="Control"]
+
+[node name="OutputBox" type="TextEdit" parent="Control/OutputDialog"]
+offset_right = 8.0
+offset_bottom = 8.0
